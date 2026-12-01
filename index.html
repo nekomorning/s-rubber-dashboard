@@ -567,6 +567,7 @@ table.ops-tbl td.st-down{color:#d92626;font-weight:600;}
 table.ops-tbl td.st-idle{color:#8a93a3;font-weight:600;}
 table.ops-tbl td.st-part{color:#e08a2b;font-weight:600;}
 table.ops-tbl td.st-ok{color:#0a9a5c;}
+table.ops-tbl td.st-ok-cut{color:#2b7cff;font-weight:600;}
 table.ops-tbl td.st-cut{color:#e08a2b;font-weight:600;}
 table.ops-tbl td.st-up{color:#2b7cff;font-weight:600;}
 table.ops-tbl td.st-plan{color:#8a93a3;font-weight:600;}
@@ -1943,9 +1944,9 @@ function opsStatusCls(txt){
   var t=String(txt||"");
   if(/长期停车/.test(t)) return "st-idle";
   if(/在检/.test(t)) return "st-down";
-  /* 2026-11-04 状态口径：已结束的事件（停车后复产 / 降负后提负）= 已恢复正常 → 绿 */
+  /* 2026-11-04 状态口径，2026-12-01 拆分配色：停车后复产=绿，降负后提负=蓝（都属已恢复，但事件类型不同） */
   if(/前期停车，已重启/.test(t)) return "st-ok";
-  if(/前期降负，已提负/.test(t)) return "st-ok";
+  if(/前期降负，已提负/.test(t)) return "st-ok-cut";
   var hasDown=/(停车|检修|待重启|择机重启|未重启)/.test(t) &&
               !/(重启运行|检修结束|正常运行|已复产|前期停车，已重启|前期降负，已提负)/.test(t);
   if(hasDown && /(生产|开车|运行)/.test(t)) return "st-part";   /* 一线生产二线停车 */
