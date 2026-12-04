@@ -1,7 +1,7 @@
 {
  "source": "PE日报日度季节性图",
  "sourceUrl": "https://chem-daily-portal.app.workbuddy.host/",
- "fetchedAt": "2026-12-03",
+ "fetchedAt": "2026-12-04",
  "count": 10,
  "indicators": {
   "pe_00": {
