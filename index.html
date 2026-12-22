@@ -1939,14 +1939,18 @@ function renderTradeC(bd, ds, box, ctx){
    ["同比增减",function(d){var a=ytd(d,2025),b=ytd(d,2026);return (a===null||b===null)?null:b-a;}]
   ].forEach(function(rw){
     yh+="<tr><td class='yr-col'>"+rw[0]+"</td>";
-    colDefs.forEach(function(def){ yh+="<td class='num'>"+wan(rw[1](def))+"</td>"; });
+    colDefs.forEach(function(def){
+      var v=rw[1](def);
+      var cls=(rw[0]==="同比增减"&&v!==null)?(v>0?" up":(v<0?" down":" flat")):"";
+      yh+="<td class='num"+cls+"'>"+wan(v)+"</td>";
+    });
     yh+="</tr>";
   });
   yh+="<tr><td class='yr-col'>同比%</td>";
   colDefs.forEach(function(def){
-    var a=ytd(def,2025), b=ytd(def,2026), t="—";
-    if(a!==null&&b!==null&&a!==0) t=((b-a)/Math.abs(a)*100).toFixed(0)+"%";
-    yh+="<td class='num'>"+t+"</td>";
+    var a=ytd(def,2025), b=ytd(def,2026), t="—", cls="";
+    if(a!==null&&b!==null&&a!==0){ var pc=(b-a)/Math.abs(a)*100; t=pc.toFixed(0)+"%"; cls=pc>0?" up":(pc<0?" down":" flat"); }
+    yh+="<td class='num"+cls+"'>"+t+"</td>";
   });
   yh+="</tr></tbody></table>";
   var w2=document.createElement("div"); w2.innerHTML=yh;
@@ -2084,13 +2088,19 @@ function renderTradeElem(bd, ds, box, ctx){
    ["26YTD",function(s){return ytdVal(s,2026);}],
    ["同比增减",function(s){var a=ytdVal(s,2025),b=ytdVal(s,2026);return (a===null||b===null)?null:b-a;}]].forEach(function(rw){
     yh+="<tr><td class='yr-col'>"+rw[0]+"</td>";
-    subs.forEach(function(s){ yh+="<td class='num'>"+num(rw[1](s))+"</td>"; });
+    subs.forEach(function(s){
+      var v=rw[1](s);
+      var cls=(rw[0]==="同比增减"&&v!==null)?(v>0?" up":(v<0?" down":" flat")):"";
+      yh+="<td class='num"+cls+"'>"+num(v)+"</td>";
+    });
     yh+="</tr>";
   });
   yh+="<tr><td class='yr-col'>同比%</td>";
   subs.forEach(function(s){
     var a=ytdVal(s,2025),b=ytdVal(s,2026);
-    yh+="<td class='num'>"+((a!==null&&b!==null&&a!==0)?((b-a)/Math.abs(a)*100).toFixed(0)+"%":"—")+"</td>";
+    var t="—",cls="";
+    if(a!==null&&b!==null&&a!==0){ var pc=(b-a)/Math.abs(a)*100; t=pc.toFixed(0)+"%"; cls=pc>0?" up":(pc<0?" down":" flat"); }
+    yh+="<td class='num"+cls+"'>"+t+"</td>";
   });
   yh+="</tr></tbody></table>";
   var w2=document.createElement("div"); w2.innerHTML=yh; box.appendChild(buildTblScroll(w2.firstChild));
@@ -2193,13 +2203,19 @@ function renderTradeCountry(bd, ds, box, ctx){
    ["26YTD",function(it){return ytd(it,2026);}],
    ["同比增减",function(it){var a=ytd(it,2025),b=ytd(it,2026);return (a===null||b===null)?null:b-a;}]].forEach(function(rw){
     yh+="<tr><td class='yr-col'>"+rw[0]+"</td>";
-    items.forEach(function(it){ yh+="<td class='num'>"+wan(rw[1](it))+"</td>"; });
+    items.forEach(function(it){
+      var v=rw[1](it);
+      var cls=(rw[0]==="同比增减"&&v!==null)?(v>0?" up":(v<0?" down":" flat")):"";
+      yh+="<td class='num"+cls+"'>"+wan(v)+"</td>";
+    });
     yh+="</tr>";
   });
   yh+="<tr><td class='yr-col'>同比%</td>";
   items.forEach(function(it){
     var a=ytd(it,2025), b=ytd(it,2026);
-    yh+="<td class='num'>"+((a!==null&&b!==null&&a!==0)?((b-a)/Math.abs(a)*100).toFixed(0)+"%":"—")+"</td>";
+    var t="—",cls="";
+    if(a!==null&&b!==null&&a!==0){ var pc=(b-a)/Math.abs(a)*100; t=pc.toFixed(0)+"%"; cls=pc>0?" up":(pc<0?" down":" flat"); }
+    yh+="<td class='num"+cls+"'>"+t+"</td>";
   });
   yh+="</tr></tbody></table>";
   var w2=document.createElement("div"); w2.innerHTML=yh; box.appendChild(buildTblScroll(w2.firstChild));
