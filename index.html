@@ -173,6 +173,9 @@ tr.abn td{background:#fff7f0;}
 .card .meta .sm-row b{font-size:inherit; font-weight:600;}
 .card .meta .sm-row .chg.flat{color:var(--flat);}
 .card .meta .sm-row .unit{margin-left:auto; color:var(--sub);}
+/* 贸易流季节图加高（原 200px，避免过扁） */
+#boards-trade .card .chart{height:270px;}
+@media (max-width:720px){ #boards-trade .card .chart{height:230px;} }
 .chart{width:100%; height:200px;}
 .card.short .chart{height:165px;}
 .chart.combo{height:340px;}
