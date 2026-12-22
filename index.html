@@ -167,6 +167,12 @@ tr.abn td{background:#fff7f0;}
 .card .meta.pctmode{gap:7px;}
 .card .meta.pctmode .val{font-size:17px;}
 .card .meta.pctmode .chg{font-size:11px; font-weight:600; white-space:nowrap;}
+/* 贸易流季节图精简指标行：两行，红涨绿跌，最新/累计黑色 */
+.card .meta .sm-row{display:flex; align-items:baseline; gap:8px; width:100%; font-size:11px; line-height:1.5; white-space:nowrap;}
+.card .meta .sm-row span{white-space:nowrap;}
+.card .meta .sm-row b{font-weight:600;}
+.card .meta .sm-row .chg.flat{color:var(--flat);}
+.card .meta .sm-row .unit{margin-left:auto; color:var(--sub); font-size:10px;}
 .chart{width:100%; height:200px;}
 .card.short .chart{height:165px;}
 .chart.combo{height:340px;}
@@ -1799,7 +1805,7 @@ function renderBalC(bd, ds, box, ctx){
    2026-12-22 以《合成胶产业链贸易流数据.xlsx》为唯一数据源：
    表格 11 主体（丁二烯另含中东）净出口/净进口，各列保留各自最新月并标注；
    季节图 7 核心主体 + 切换组按需加载；先表后图。 */
-/* 季节图卡片统一指标行（2026-12-22 用户拍板）：6 项指标均保留 1 位小数，不写最新日期 */
+/* 季节图卡片指标行（2026-12-22 用户拍板）：精简两行，1 位小数，红涨绿跌，最新/累计黑色 */
 function seasonMeta(months, vals, unit){
   var last=-1;
   for(var i=(vals||[]).length-1;i>=0;i--){ if(vals[i]!==null&&vals[i]!==undefined){ last=i; break; } }
@@ -1819,16 +1825,20 @@ function seasonMeta(months, vals, unit){
   }
   var prev=at(y,m-1), yoy=at(y-1,m), c26=cum(y,m), c25=cum(y-1,m);
   function f1(v){ return (v===null||v===undefined)?"—":v.toFixed(1); }
-  function d1(v){ return (v===null||v===undefined)?"—":(v>=0?"+":"")+v.toFixed(1); }
+  function d1(v){ return (v===null||v===undefined)?"—":((v>0.049?"+":"")+v.toFixed(1)); }
+  function cl(v){ return (v===null||v===undefined||Math.abs(v)<0.05)?"flat":(v>0?"up":"down"); }
+  var mom=(cur!==null&&prev!==null)?cur-prev:null;
+  var yoyd=(cur!==null&&yoy!==null)?cur-yoy:null;
   var diff26=(c26!==null&&c25!==null)?c26-c25:null;
   var pct=(diff26!==null&&c25!==null&&c25!==0)?d1(diff26/Math.abs(c25)*100)+"%":"—";
-  return '<span>最新月数据 <b>'+f1(cur)+'</b></span>'+
-         '<span>环比增减量 <b>'+d1((cur!==null&&prev!==null)?cur-prev:null)+'</b></span>'+
-         '<span>同比增减量 <b>'+d1((cur!==null&&yoy!==null)?cur-yoy:null)+'</b></span>'+
-         '<span>当年累计量 <b>'+f1(c26)+'</b></span>'+
-         '<span>累计同比增减量 <b>'+d1(diff26)+'</b></span>'+
-         '<span>累计同比% <b>'+pct+'</b></span>'+
-         (unit?('<span>'+esc(unit)+'</span>'):'');
+  var c=cl(diff26);
+  return '<div class="sm-row"><span>最新<b>'+f1(cur)+'</b></span>'+
+         '<span class="chg '+cl(mom)+'">环比<b>'+d1(mom)+'</b></span>'+
+         '<span class="chg '+cl(yoyd)+'">同比<b>'+d1(yoyd)+'</b></span></div>'+
+         '<div class="sm-row"><span>累计<b>'+f1(c26)+'</b></span>'+
+         '<span class="chg '+c+'">累计同比<b>'+d1(diff26)+'</b></span>'+
+         '<span class="chg '+c+'"><b>'+pct+'</b></span>'+
+         (unit?('<span class="unit">'+esc(unit)+'</span>'):'')+'</div>';
 }
 function renderTradeC(bd, ds, box, ctx){
   var pr = bd.prod; if(!pr) return;
