@@ -1,7 +1,7 @@
 {
  "source": "PE日报日度季节性图",
  "sourceUrl": "https://chem-daily-portal.app.workbuddy.host/",
- "fetchedAt": "2026-12-24",
+ "fetchedAt": "2026-12-25",
  "count": 10,
  "indicators": {
   "pe_00": {
@@ -9,22 +9,22 @@
    "title": "石脑油现货 · 美元/吨",
    "section": "1. 原料和上游",
    "unit": "美元/吨",
-   "latest": "835.5",
-   "chg": "+14.50",
-   "date": "12/22",
+   "latest": "839.8",
+   "chg": "+4.25",
+   "date": "12/23",
    "file": "pe_daily/pe_00.png",
-   "bytes": 198906
+   "bytes": 198988
   },
   "pe_01": {
    "key": "pe_01",
    "title": "石脑油M1-M3 · 美元/吨",
    "section": "1. 原料和上游",
    "unit": "美元/吨",
-   "latest": "47.63",
-   "chg": "+0.21",
-   "date": "12/23",
+   "latest": "47.68",
+   "chg": "+0.16",
+   "date": "12/24",
    "file": "pe_daily/pe_01.png",
-   "bytes": 145909
+   "bytes": 145937
   },
   "pe_02": {
    "key": "pe_02",
@@ -35,18 +35,18 @@
    "chg": "",
    "date": "",
    "file": "pe_daily/pe_02.png",
-   "bytes": 81981
+   "bytes": 89931
   },
   "pe_03": {
    "key": "pe_03",
    "title": "布伦特主力 · 美元/桶",
    "section": "1. 原料和上游",
    "unit": "美元/桶",
-   "latest": "92.58",
-   "chg": "+2.02",
-   "date": "12/23",
+   "latest": "90.19",
+   "chg": "-2.39",
+   "date": "12/24",
    "file": "pe_daily/pe_03.png",
-   "bytes": 223566
+   "bytes": 223671
   },
   "pe_04": {
    "key": "pe_04",
@@ -54,10 +54,10 @@
    "section": "1. 原料和上游",
    "unit": "美元/桶",
    "latest": "4.39",
-   "chg": "-0.26",
-   "date": "12/23",
+   "chg": "+0.23",
+   "date": "12/24",
    "file": "pe_daily/pe_04.png",
-   "bytes": 169925
+   "bytes": 169966
   },
   "pe_05": {
    "key": "pe_05",
@@ -68,18 +68,18 @@
    "chg": "",
    "date": "",
    "file": "pe_daily/pe_05.png",
-   "bytes": 82361
+   "bytes": 83875
   },
   "pe_06": {
    "key": "pe_06",
    "title": "石脑油现货Crk · 美元/吨",
    "section": "2. 裂解价差",
    "unit": "美元/吨",
-   "latest": "166.0",
-   "chg": "+8.88",
-   "date": "12/22",
+   "latest": "192.5",
+   "chg": "+26.57",
+   "date": "12/23",
    "file": "pe_daily/pe_06.png",
-   "bytes": 195746
+   "bytes": 195867
   },
   "pe_07": {
    "key": "pe_07",
@@ -90,7 +90,7 @@
    "chg": "",
    "date": "",
    "file": "pe_daily/pe_07.png",
-   "bytes": 83651
+   "bytes": 89488
   },
   "pe_08": {
    "key": "pe_08",
@@ -99,20 +99,20 @@
    "unit": "美元/吨",
    "latest": "1,131",
    "chg": "+0.00",
-   "date": "12/23",
+   "date": "12/24",
    "file": "pe_daily/pe_08.png",
-   "bytes": 117431
+   "bytes": 117425
   },
   "pe_09": {
    "key": "pe_09",
    "title": "乙烯-石脑油价差 · 美元/吨",
    "section": "3. 乙烯",
    "unit": "美元/吨",
-   "latest": "295.5",
-   "chg": "-24.50",
-   "date": "12/22",
+   "latest": "291.2",
+   "chg": "-4.25",
+   "date": "12/23",
    "file": "pe_daily/pe_09.png",
-   "bytes": 207076
+   "bytes": 207158
   }
  }
 }
