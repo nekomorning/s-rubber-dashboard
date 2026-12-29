@@ -1,7 +1,7 @@
 {
  "source": "PE日报日度季节性图",
  "sourceUrl": "https://chem-daily-portal.app.workbuddy.host/",
- "fetchedAt": "2026-12-28",
+ "fetchedAt": "2026-12-29",
  "count": 10,
  "indicators": {
   "pe_00": {
@@ -20,11 +20,11 @@
    "title": "石脑油M1-M3 · 美元/吨",
    "section": "1. 原料和上游",
    "unit": "美元/吨",
-   "latest": "51.65",
-   "chg": "+3.97",
-   "date": "12/25",
+   "latest": "46.63",
+   "chg": "-5.02",
+   "date": "12/28",
    "file": "pe_daily/pe_01.png",
-   "bytes": 146078
+   "bytes": 146250
   },
   "pe_02": {
    "key": "pe_02",
@@ -35,29 +35,29 @@
    "chg": "",
    "date": "",
    "file": "pe_daily/pe_02.png",
-   "bytes": 93320
+   "bytes": 90947
   },
   "pe_03": {
    "key": "pe_03",
    "title": "布伦特主力 · 美元/桶",
    "section": "1. 原料和上游",
    "unit": "美元/桶",
-   "latest": "90.59",
-   "chg": "+0.00",
-   "date": "12/26",
+   "latest": "90.85",
+   "chg": "+0.26",
+   "date": "12/28",
    "file": "pe_daily/pe_03.png",
-   "bytes": 223712
+   "bytes": 223833
   },
   "pe_04": {
    "key": "pe_04",
    "title": "布伦特M1-M3 · 美元/桶",
    "section": "1. 原料和上游",
    "unit": "美元/桶",
-   "latest": "4.68",
-   "chg": "+0.52",
-   "date": "12/24",
+   "latest": "4.45",
+   "chg": "-0.23",
+   "date": "12/28",
    "file": "pe_daily/pe_04.png",
-   "bytes": 169975
+   "bytes": 170163
   },
   "pe_05": {
    "key": "pe_05",
@@ -68,7 +68,7 @@
    "chg": "",
    "date": "",
    "file": "pe_daily/pe_05.png",
-   "bytes": 67590
+   "bytes": 76941
   },
   "pe_06": {
    "key": "pe_06",
@@ -90,7 +90,7 @@
    "chg": "",
    "date": "",
    "file": "pe_daily/pe_07.png",
-   "bytes": 68166
+   "bytes": 81220
   },
   "pe_08": {
    "key": "pe_08",
@@ -99,7 +99,7 @@
    "unit": "美元/吨",
    "latest": "1,131",
    "chg": "+0.00",
-   "date": "12/26",
+   "date": "12/28",
    "file": "pe_daily/pe_08.png",
    "bytes": 117418
   },
