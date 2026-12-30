@@ -751,6 +751,15 @@ table.cap-plan td.num{text-align:right;font-variant-numeric:tabular-nums;white-s
 table.cap-plan tr.cap-row.alt td{background:#fafbfd}
 table.cap-plan .cap-done{color:#0a9a5c;font-weight:700}
 table.cap-plan .cap-wait{color:#b8630d;font-weight:700}
+table.cap-plan td.c,table.cap-plan th.c{text-align:center}
+table.cap-plan tr.cap-sum td{background:#fcf0e4;font-weight:700;color:#7a4a20}
+table.cap-plan span.cap-hl{background:#fff5b8;padding:0 2px}
+table.cap-plan tr.cap-exit td{color:#8a93a3}
+table.cap-plan .cap-src{font-size:11px;color:#8a93a3;margin:3px 0 10px}
+.cap-plan-title{padding:7px 10px;font-weight:700;margin:10px 0 3px;border-left:4px solid #0f4c81;font-size:12.5px}
+.cap-plan-title.cap-bd{background:#dae7f7;color:#1f3a5c}
+.cap-plan-title.cap-br{background:#dcefe6;color:#1c5a42}
+.cap-plan-title.cap-sbr{background:#f7e7d6;color:#7a4a20}
 
 </style>
 <section class="board" id="b-jg1">
@@ -865,28 +874,64 @@ table.cap-plan .cap-wait{color:#b8630d;font-weight:700}
   </div>
 </section>
 <section class="board" id="b-jg5c">
-  <div class="board-head"><h2>未来产能投放计划<small>丁二烯 / 顺丁 / 丁苯 · 2026–2027 投产装置</small></h2></div>
+  <div class="board-head"><h2>未来产能投放计划<small>国泰君安期货 · 丁二烯 / 顺丁 / 丁苯 2024–2027 产能投放项目名单</small></h2></div>
   <div class="jg-card">
-    <div class="jg-note">按「企业 / 投产时间 / 产能 / 品种 / 工艺 / 进度 / 最新动态」列示丁二烯、顺丁、丁苯未来产能投放，共 <b>14 套 / 176 万吨</b>（丁二烯 125、顺丁 33、丁苯 18）。数据源：丁二烯产业链产能产量.xlsx 与公开行业报告（隆众资讯/金联创等）；进度按计划投产时间与数据截至日机械判定，实际投产以官方公告为准。</div>
-    <table class="cap-plan"><thead><tr><th>企业</th><th>投产时间</th><th>产能（万吨）</th><th>品种</th><th>工艺</th><th>进度</th><th>最新动态</th></tr></thead><tbody>
-      <tr><th colspan="7" class="cap-grp cap-bd">丁二烯 · 7 套 / 125 万吨</th></tr>
-      <tr class="cap-row"><td>巴斯夫中国湛江</td><td>2026.3.26</td><td class="num">16</td><td>丁二烯</td><td>C4抽提(石脑油内供)</td><td class="cap-done">已投产（按计划）</td><td>配套 ABS</td></tr>
-      <tr class="cap-row alt"><td>独山子石化2#(塔里木)</td><td>2026.8</td><td class="num">12</td><td>丁二烯</td><td>C4抽提(乙烯外采)</td><td class="cap-done">已投产（按计划）</td><td>配套 BR</td></tr>
-      <tr class="cap-row"><td>浙石化3#</td><td>2026.11</td><td class="num">25</td><td>丁二烯</td><td>C4抽提(石脑油内供)</td><td class="cap-done">已投产（按计划）</td><td>配套顺丁10+丁苯6+ABS40</td></tr>
-      <tr class="cap-row alt"><td>福建中沙古雷</td><td>2026.11</td><td class="num">21</td><td>丁二烯</td><td>C4抽提(石脑油外采)</td><td class="cap-done">已投产（按计划）</td><td>配套 BR</td></tr>
-      <tr class="cap-row"><td>镇海炼化</td><td>2026.12</td><td class="num">20</td><td>丁二烯</td><td>C4抽提(石脑油内供)</td><td class="cap-done">已投产（按计划）</td><td>—</td></tr>
-      <tr class="cap-row alt"><td>华锦阿美石化</td><td>2027.1</td><td class="num">16</td><td>丁二烯</td><td>C4抽提(石脑油内供)</td><td class="cap-wait">计划投产</td><td>配套 BR</td></tr>
-      <tr class="cap-row"><td>洛阳石化</td><td>2027</td><td class="num">15</td><td>丁二烯</td><td>C4抽提(石脑油内供)</td><td class="cap-wait">计划投产</td><td>—</td></tr>
-      <tr><th colspan="7" class="cap-grp cap-br">顺丁 · 5 套 / 33 万吨</th></tr>
-      <tr class="cap-row"><td>中哲</td><td>2026.6</td><td class="num">4</td><td>顺丁</td><td>低顺(锂)</td><td class="cap-done">已投产（按计划）</td><td>—</td></tr>
-      <tr class="cap-row alt"><td>独山子石化(塔里木)</td><td>2026.10</td><td class="num">10</td><td>顺丁</td><td>高顺(镍/钕)</td><td class="cap-done">已投产（按计划）</td><td>—</td></tr>
-      <tr class="cap-row"><td>蓝海新材</td><td>2026.12</td><td class="num">5</td><td>顺丁</td><td>低顺(锂)</td><td class="cap-done">已投产（按计划）</td><td>—</td></tr>
-      <tr class="cap-row alt"><td>燕山石化</td><td>2027.6</td><td class="num">10</td><td>顺丁</td><td>中石化/内供</td><td class="cap-wait">计划投产</td><td>—</td></tr>
-      <tr class="cap-row"><td>烟台浩普</td><td>2027.12</td><td class="num">4</td><td>顺丁</td><td>地方/外采</td><td class="cap-wait">计划投产</td><td>—</td></tr>
-      <tr><th colspan="7" class="cap-grp cap-sbr">丁苯 · 2 套 / 18 万吨</th></tr>
-      <tr class="cap-row"><td>中哲</td><td>2026.6</td><td class="num">8</td><td>丁苯</td><td>溶聚</td><td class="cap-done">已投产（按计划）</td><td>—</td></tr>
-      <tr class="cap-row alt"><td>燕山石化</td><td>2027.6</td><td class="num">10</td><td>丁苯</td><td>溶聚丁苯SSBR/内供</td><td class="cap-wait">计划投产</td><td>—</td></tr>
+    <div class="jg-note">以国泰君安期货研究图 11、图 24、图 25 为准：2027 年预计新增 <b>丁二烯 52 万吨、顺丁 25 万吨、丁苯 28 万吨</b>。年度合计与退出项照原表列示：丁二烯「三季度退出」为产能退出（在 2025 年合计中作负向计入）；丁苯 2024 年「22（-17）」为新增 22 万吨并拆除 17 万吨旧装置、净增 5 万吨；顺丁「中石油蓝海新材料 5 万吨」原表投产时间标 2026 年底，但计入原表 2027 年产能增量总计 25 万吨。</div>
+    <div class="cap-plan-title cap-bd">图 11 · 丁二烯产能扩张，2027 年预计产能扩张 52 万吨</div>
+    <table class="cap-plan"><thead><tr><th>厂家</th><th>新增产能（万吨）</th><th>投产时间</th><th>工艺路线</th></tr></thead><tbody>
+      <tr><td>卫星化学</td><td class="num">1</td><td>2024 年 6 月已投</td><td>碳四抽提</td></tr>
+      <tr><td>中石化英力士（天津）</td><td class="num">17</td><td>2024 年 11 月已投</td><td>碳四抽提</td></tr>
+      <tr><td>裕龙石化一期</td><td class="num">20</td><td>2024 年 12 月已投</td><td>碳四抽提</td></tr>
+      <tr class="cap-sum"><td class="c">2024 年合计</td><td class="num">38</td><td></td><td></td></tr>
+      <tr><td>埃克森美孚（惠州）化工</td><td class="num">27</td><td>2025 年 4 月已投</td><td>碳四抽提</td></tr>
+      <tr><td>万华化学</td><td class="num">20</td><td>2025 年 4 月已投</td><td>碳四抽提</td></tr>
+      <tr><td>吉林石化</td><td class="num">20</td><td>2025 年 8 月已投</td><td>碳四抽提</td></tr>
+      <tr><td>山东裕龙石化（二期）</td><td class="num">20</td><td>2025 年 9 月已投</td><td>碳四抽提</td></tr>
+      <tr><td>广西石化</td><td class="num">18</td><td>2025 年 11 月投产</td><td>碳四抽提</td></tr>
+      <tr class="cap-exit"><td>吉林石化</td><td class="num">5</td><td>三季度退出</td><td>碳四抽提</td></tr>
+      <tr class="cap-exit"><td>菏泽信科</td><td class="num">6</td><td>三季度退出</td><td>碳四抽提</td></tr>
+      <tr class="cap-sum"><td class="c">2025 年合计</td><td class="num">94</td><td></td><td></td></tr>
+      <tr><td>中石油独山子石化</td><td class="num">12</td><td>2026 年 7 月已投</td><td>碳四抽提</td></tr>
+      <tr class="cap-sum"><td class="c">2026 年合计</td><td class="num">12</td><td></td><td></td></tr>
+      <tr><td><span class="cap-hl">中沙古雷石化</span></td><td class="num">20</td><td>2027 年一季度</td><td>碳四抽提</td></tr>
+      <tr><td><span class="cap-hl">华锦阿美石化</span></td><td class="num">20</td><td>2027 年二季度</td><td>碳四抽提</td></tr>
+      <tr><td><span class="cap-hl">中石油兰州石化</span></td><td class="num">12</td><td>2027 年下半年</td><td>碳四抽提</td></tr>
+      <tr class="cap-sum"><td class="c">2027 年合计</td><td class="num">52</td><td></td><td></td></tr>
     </tbody></table>
+    <div class="cap-src">资料来源：公开资料整理，钢联，隆众资讯，国泰君安期货研究</div>
+    <div class="cap-plan-title cap-br">图 24 · 2024–2027 年顺丁橡胶产能投放项目名单，2027 年预计产能扩张 25 万吨</div>
+    <table class="cap-plan"><thead><tr><th>地区</th><th>企业简介</th><th>产品类别</th><th>省份</th><th>投产产能（万吨）</th><th>投产时间</th><th>配套上游</th></tr></thead><tbody>
+      <tr><td>华东</td><td>浙江石油化工有限公司</td><td>顺丁橡胶</td><td>浙江</td><td class="num">10</td><td>2023 年</td><td>-</td></tr>
+      <tr><td>华东</td><td>浙江传化集团有限公司</td><td>顺丁橡胶</td><td>浙江</td><td class="num">12</td><td>2024 年 6 月 30 日</td><td>外采丁二烯</td></tr>
+      <tr class="cap-sum"><td class="c">2024 年产能增量总计</td><td></td><td></td><td></td><td class="num">12</td><td></td><td></td></tr>
+      <tr><td>华北</td><td>山东裕龙石化有限公司</td><td>顺丁橡胶</td><td>山东</td><td class="num">15</td><td>2025 年 1 月</td><td>上游丁二烯装置 40 万吨</td></tr>
+      <tr><td>东北</td><td>中石油吉林石化分公司</td><td>顺丁橡胶</td><td>吉林</td><td class="num">5</td><td>2025 年 10 月</td><td>上游丁二烯装置 20 万吨</td></tr>
+      <tr class="cap-sum"><td class="c">2025 年产能增量总计</td><td></td><td></td><td></td><td class="num">20</td><td></td><td></td></tr>
+      <tr><td>华东</td><td><span class="cap-hl">中哲控股</span></td><td>顺丁橡胶</td><td>浙江</td><td class="num">4</td><td>2026 年中</td><td>外采丁二烯</td></tr>
+      <tr class="cap-sum"><td class="c">2026 年产能增量总计</td><td></td><td></td><td></td><td class="num">4</td><td></td><td></td></tr>
+      <tr><td>华北</td><td>中国石油化工燕山</td><td>顺丁橡胶</td><td>天津</td><td class="num">10</td><td>2027 年</td><td></td></tr>
+      <tr><td>华南</td><td><span class="cap-hl">中科炼化</span></td><td>顺丁橡胶</td><td>广东</td><td class="num">10</td><td>2027 年</td><td></td></tr>
+      <tr><td>华东</td><td>中石油蓝海新材料</td><td>顺丁橡胶</td><td>江苏</td><td class="num">5</td><td>2026 年底</td><td></td></tr>
+      <tr class="cap-sum"><td class="c">2027 年产能增量总计</td><td></td><td></td><td></td><td class="num">25</td><td></td><td></td></tr>
+    </tbody></table>
+    <div class="cap-src">资料来源：隆众资讯，国泰君安期货研究</div>
+    <div class="cap-plan-title cap-sbr">图 25 · 2024–2027 年丁苯橡胶产能投放项目名单，2027 年预计产能扩张 28 万吨</div>
+    <table class="cap-plan"><thead><tr><th>地区</th><th>企业简介</th><th>产品类别</th><th>省份</th><th>投产产能（万吨）</th><th>投产时间</th><th>配套上游</th></tr></thead><tbody>
+      <tr><td>华东</td><td>浙江石油化工有限公司</td><td>丁苯橡胶</td><td>浙江</td><td class="num">6</td><td>2023 年</td><td>丁二烯装置 25 万吨</td></tr>
+      <tr><td>西北</td><td>中国石油独山子石化分公司</td><td>丁苯橡胶</td><td>新疆</td><td class="num">2.5</td><td>2023 年</td><td>无新增上游配套</td></tr>
+      <tr><td>华东</td><td>申华化学工业有限公司</td><td>丁苯橡胶</td><td>江苏</td><td class="num">22（-17）</td><td>2024 年 12 月</td><td>原 17 万吨/年乳聚丁苯橡胶装置拆除</td></tr>
+      <tr class="cap-sum"><td class="c">2024 年产能增量总计</td><td></td><td></td><td></td><td class="num">5</td><td></td><td></td></tr>
+      <tr><td>华北</td><td>山东裕龙石化有限公司</td><td>丁苯橡胶</td><td>山东</td><td class="num">6</td><td>2025 年 8 月</td><td>丁二烯装置 40 万吨</td></tr>
+      <tr><td>华南</td><td>中国石油天然气股份有限公司广西石化分公司</td><td>丁苯橡胶</td><td>广西</td><td class="num">12</td><td>2025 年 11 月</td><td>丁二烯装置 18 万吨</td></tr>
+      <tr class="cap-sum"><td class="c">2025 年产能增量总计</td><td></td><td></td><td></td><td class="num">18</td><td></td><td></td></tr>
+      <tr><td>华东</td><td><span class="cap-hl">中哲高分子材料</span></td><td>丁苯橡胶</td><td>山东</td><td class="num">8</td><td>2026 年 5 月</td><td>-</td></tr>
+      <tr class="cap-sum"><td class="c">2026 年产能增量总计</td><td></td><td></td><td></td><td class="num">8</td><td></td><td></td></tr>
+      <tr><td>华北</td><td><span class="cap-hl">中国石油化工股份燕山</span></td><td>丁苯橡胶</td><td>北京</td><td class="num">10</td><td>2027 年一季度</td><td></td></tr>
+      <tr><td>华东</td><td><span class="cap-hl">浙江嘉化新材料</span></td><td>丁苯橡胶</td><td>浙江</td><td class="num">12</td><td>2027 年中</td><td></td></tr>
+      <tr><td>华东</td><td><span class="cap-hl">申华化学工业</span></td><td>丁苯橡胶</td><td>江苏</td><td class="num">6</td><td>2027 年中</td><td></td></tr>
+      <tr class="cap-sum"><td class="c">2027 年产能增量总计</td><td></td><td></td><td></td><td class="num">28</td><td></td><td></td></tr>
+    </tbody></table>
+    <div class="cap-src">资料来源：隆众资讯，国泰君安期货研究</div>
   </div>
 </section>
 <section class="board" id="b-jg6">
