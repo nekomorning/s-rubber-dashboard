@@ -152,6 +152,9 @@ tr.abn td{background:#fff7f0;}
 @media (max-width:1400px){ .grid.c5{grid-template-columns:repeat(3,1fr);} }
 @media (max-width:1200px){ .grid.c4,.grid.c3{grid-template-columns:repeat(2,1fr);} .grid.c5{grid-template-columns:repeat(2,1fr);} }
 @media (max-width:720px){ .grid.c1,.grid.c2,.grid.c3,.grid.c4,.grid.c5{grid-template-columns:1fr;} .wrap{padding:12px 10px 40px;} }
+/* 丁二烯装置页三图并排：>720px 强制 3 列，避免 1200px 断点回退为 2 列 */
+.grid.ops3{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media (max-width:720px){ .grid.ops3{grid-template-columns:1fr;} }
 
 .card{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px 6px; min-width:0;}
 .card .ttl{font-size:14px; font-weight:700; color:#2a3345;}
@@ -2466,7 +2469,9 @@ function renderOpsC(bd, ds, box, ctx){
     return out;
   }
 
-  var g=addGrid(box,2);
+  var ops3 = !isProd && P.key==="bd" && P.lzoWeekly && P.lzoWeekly.load;
+  var g=addGrid(box, ops3 ? 3 : 2);
+  if(ops3) g.classList.add("ops3");
   /* 左：损失量 */
   var c1=mkCard(P.label+" · 月度装置损失量", "单位：万吨", "");
   g.appendChild(c1.el); c1.div.className="chart tall";
@@ -2560,10 +2565,9 @@ function renderOpsC(bd, ds, box, ctx){
   /* 2026-12-30：丁二烯 · 当前在产装置负荷季节图（模拟，仅开工率视图）
      周负荷 = 隆众样本企业周产量 ÷ 当前在产装置设计周产能（_build_ops5 注入 lzoWeekly.load） */
   if(!isProd && P.key==="bd" && LZ && LZ.load){
-    var g3=addGrid(box,1);
     var c3=mkCard(P.label+" · 当前在产装置负荷季节图（模拟）",
       "单位：%（周度，隆众周产量 ÷ 当前在产装置设计产能 "+LZ.activeCapW+" 万吨/周）", "");
-    g3.appendChild(c3.el); c3.div.className="chart tall";
+    g.appendChild(c3.el); c3.div.className="chart tall";
     var lys=Object.keys(LZ.load).map(Number).filter(function(y){return y>=2024;}).sort(function(a,b){return a-b;});
     var lmut=opsMutedCols(Math.max(0,lys.length-2));
     function lcol(y){
