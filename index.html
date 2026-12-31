@@ -1145,12 +1145,16 @@ function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,
 
 function allYearKeys(){
   if(D.__allYearKeys) return D.__allYearKeys;
-  var s={}, obj=D.indicators||{};
-  Object.keys(obj).forEach(function(k){
-    var se=(obj[k]&&obj[k].series)||{};
-    Object.keys(se).forEach(function(y){ if(se[y]&&se[y].length) s[String(y)]=1; });
+  var s={}, srcs=[D, (window.__SR__||{}).p1, (window.__SR__||{}).p2];
+  srcs.forEach(function(obj){
+    if(!obj) return;
+    var inds=obj.indicators||{};
+    Object.keys(inds).forEach(function(k){
+      var se=(inds[k]&&inds[k].series)||{};
+      Object.keys(se).forEach(function(y){ if(se[y]&&se[y].length) s[String(y)]=1; });
+    });
+    (obj.years||[]).forEach(function(y){ s[String(y)]=1; });
   });
-  (D.years||[]).forEach(function(y){ s[String(y)]=1; });
   D.__allYearKeys = Object.keys(s).sort();
   return D.__allYearKeys;
 }
@@ -1396,9 +1400,10 @@ function renderLogic(bd, ds, box){
   }
   /* 年份可见性：与 std 一致，默认显示最近 4 年，其余（含 allYearKeys 多出的）可见 */
   var yrKeys=(ds.years||[]).slice();
+  allYearKeys().forEach(function(y){ if(yrKeys.indexOf(y)<0) yrKeys.push(y); });
+  yrKeys.sort();
   var yv={};
   yrKeys.forEach(function(y,i){ yv[String(y)] = (i>=yrKeys.length-4); });
-  allYearKeys().forEach(function(y){ if(yv[y]===undefined) yv[y]=true; });
   yearVisible = yv;
   /* x 轴 ticks（月标签），供普通季节图卡使用 */
   var ticks={};
