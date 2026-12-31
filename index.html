@@ -1130,12 +1130,12 @@ function mkSeasonSeries(y, pts, isLatest, pairXY, latestWidth){
   var col=yearColor(y), v=seasonPts(pts, pairXY), single=(v.length<=1), few=(v.length<=2);
   return {
     name:String(y), type:"line", showSymbol:few, symbol:"circle",
-    symbolSize: single?10:(few?6:4), connectNulls:true,
+    symbolSize: single?11:(few?6:4), connectNulls:!single,
     data: pairXY ? pts : pts.map(function(vv,ii){ return [ii,vv]; }),
-    lineStyle:{width: single?0:(isLatest?(latestWidth||2.2):1.4), color:col},
-    itemStyle:{color:col, borderColor:"#ffffff", borderWidth:few?2:0,
-               shadowBlur:single?8:0, shadowColor:single?col:"transparent"},
-    emphasis:{focus:"series", scale:single?1.4:1},
+    /* 单点不连线但保留 lineStyle.width：图例需要它画出黑色线段 */
+    lineStyle:{width:isLatest?(latestWidth||2.2):1.4, color:col},
+    itemStyle:{color:col},
+    emphasis:{focus:"series", scale:single?1.2:1},
     z: single?20:(isLatest?10:5)
   };
 }
